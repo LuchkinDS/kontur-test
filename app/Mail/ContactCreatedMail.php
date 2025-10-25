@@ -5,10 +5,11 @@ namespace App\Mail;
 use App\Models\Contact;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Psr\Log\LoggerInterface;
+use Throwable;
 
 class ContactCreatedMail extends Mailable
 {
@@ -21,9 +22,6 @@ class ContactCreatedMail extends Mailable
         $this->contact = $contact;
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -31,9 +29,6 @@ class ContactCreatedMail extends Mailable
         );
     }
 
-    /**
-     * Get the message content definition.
-     */
     public function content(): Content
     {
         return new Content(
@@ -41,13 +36,11 @@ class ContactCreatedMail extends Mailable
         );
     }
 
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, Attachment>
-     */
-    public function attachments(): array
+    public function failed(Throwable $exception, LoggerInterface $log): void
     {
-        return [];
+        $log->error('Ошибка при отправке письма о создании контакта', [
+            'contact_id' => $this->contact->id,
+            'error' => $exception->getMessage(),
+        ]);
     }
 }

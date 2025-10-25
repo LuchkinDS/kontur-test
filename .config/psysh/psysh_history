@@ -1,0 +1,5 @@
+view()->exists('layouts.app');
+exit
+view()->exists('layouts.app');
+view()->exists('layouts.app');
+exit
