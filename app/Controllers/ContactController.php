@@ -5,7 +5,7 @@ namespace App\Controllers;
 use App\Http\Requests\ContactRequest;
 use App\Services\ContactService;
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 
 final class ContactController
 {
@@ -21,13 +21,12 @@ final class ContactController
         return view('contact.create', []);
     }
 
-    public function store(ContactRequest $request): RedirectResponse
+    public function store(ContactRequest $request): JsonResponse
     {
         $data = $request->validated();
 
         $this->contactService->store($data);
 
-        return redirect()->route('contact.create')
-            ->with('success', 'Контакт успешно добавлен');
+        return response()->json(['message' => 'Контакт успешно добавлен']);
     }
 }

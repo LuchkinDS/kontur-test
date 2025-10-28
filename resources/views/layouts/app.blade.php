@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-{{--    @vite(['resources/css/app.css', 'resources/js/app.js'])--}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    @livewireStyles
 </head>
 <body class="bg-gray-50 min-h-screen font-sans text-gray-900">
 
@@ -23,19 +22,6 @@
 <main class="max-w-3xl mx-auto p-4">
     @yield('content')
 </main>
-
-@livewireScripts
-
-@if (session('success'))
-    <div
-        x-data="{ show: true }"
-        x-show="show"
-        x-init="setTimeout(() => show = false, 5000)"
-        class="fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg"
-    >
-        {{ session('success') }}
-    </div>
-@endif
 
 </body>
 </html>
