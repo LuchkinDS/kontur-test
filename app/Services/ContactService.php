@@ -5,15 +5,15 @@ namespace App\Services;
 use App\Mail\ContactCreatedMail;
 use App\Repositories\ContactRepositoryInterface;
 use Illuminate\Contracts\Mail\Mailer;
-use Illuminate\Database\DatabaseManager;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
-final class ContactService
+class ContactService
 {
     public function __construct(
         private readonly ContactRepositoryInterface $contactRepository,
         private readonly Mailer $mailer,
-        private readonly DatabaseManager $db,
+        private readonly ConnectionInterface $db,
         private readonly ConfigRepository $config,
     )
     {
